@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Directorist Pricing Plans Image Upload Hotfix
- * Description: Restores temporary listing image uploads when Directorist Pricing Plans supplies a custom image field type.
- * Version: 1.0.0
+ * Plugin Name: Directorist Image Upload and FAQ Hotfix
+ * Description: Restores Pricing Plans image uploads and FAQ drag-and-drop on Directorist listing forms.
+ * Version: 1.1.0
  * Requires PHP: 7.4
  * License: GPL-3.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -18,6 +18,31 @@ use WP_REST_Request;
 defined( 'ABSPATH' ) || exit;
 
 add_filter( 'rest_endpoints', __NAMESPACE__ . '\\wrap_temporary_image_upload' );
+
+add_action(
+    'wp_enqueue_scripts',
+    static function () {
+        if ( ! wp_script_is( 'listing_faqs', 'enqueued' ) ) {
+            return;
+        }
+
+        wp_enqueue_script(
+            'directorist-faq-sort-hotfix',
+            plugins_url( 'faq-sort.js', __FILE__ ),
+            array( 'listing_faqs' ),
+            '1.1.0',
+            true
+        );
+
+        wp_enqueue_style(
+            'directorist-faq-sort-hotfix',
+            plugins_url( 'faq-sort.css', __FILE__ ),
+            array(),
+            '1.1.0'
+        );
+    },
+    100
+);
 
 function wrap_temporary_image_upload( array $routes ): array {
     $route = '/directorist/v1/temp-media-upload';

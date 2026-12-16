@@ -1,21 +1,19 @@
-# Directorist hotfixes
+# Directorist Image Upload and FAQ Hotfix
 
-## FAQ drag-and-drop
+One WordPress plugin for two frontend listing issues.
 
-Install the [FAQ drag-and-drop hotfix ZIP](https://github.com/the-sohan/directorist-pricing-plans-image-upload-hotfix/releases/tag/faq-v1.0.0) if reordering FAQs in the Add Listing form causes a `tinymce is not defined` error. It is a separate plugin and can run alongside the image upload hotfix.
+- Fixes the `Invalid field` error when submitting listing images with Directorist Pricing Plans.
+- Fixes FAQ reordering when TinyMCE is unavailable and gives the drag icon a pointer cursor.
 
-1. Go to **Plugins → Add New Plugin → Upload Plugin** in WordPress. Upload and activate the FAQ hotfix ZIP.
-2. With Directorist and Directorist FAQs enabled, add or edit a listing, reorder its FAQ entries, then save and reopen it to confirm the order.
-3. After updating to a version of Directorist FAQs that includes the permanent fix, deactivate this hotfix and repeat the test.
+## Install or upgrade
 
-## Pricing Plans image upload
+1. Download the [combined hotfix ZIP](https://github.com/the-sohan/directorist-pricing-plans-image-upload-hotfix/releases/tag/v1.1.0).
+2. In WordPress, go to **Plugins → Add New Plugin → Upload Plugin** and upload the ZIP.
+3. If the Pricing Plans Image Upload Hotfix is already installed, choose **Replace current with uploaded**. Verify **Directorist Image Upload and FAQ Hotfix** is active. If the separate FAQ Drag-and-Drop Hotfix is installed, deactivate that separate plugin.
+4. Submit a listing with an image, then reorder its FAQ entries. Save and reopen the listing to confirm the image and FAQ order.
 
-This temporary WordPress plugin addresses the `Invalid field` error returned by Directorist when a listing image uses the Pricing Plans image field type.
+Keep Directorist and the affected extensions active. Deactivate this hotfix after both permanent fixes are installed and verified.
 
-1. Download the plugin ZIP from the [Pricing Plans image upload release](https://github.com/the-sohan/directorist-pricing-plans-image-upload-hotfix/releases/tag/v1.0.0).
-2. In WordPress, go to **Plugins → Add New Plugin → Upload Plugin**. Upload the ZIP, install it, and activate it.
-3. With Directorist and Pricing Plans still active, submit a listing with an image and confirm that the image appears on the saved listing.
-
-The hotfix only changes image field resolution inside Directorist's temporary upload callback. The normal upload permissions, file validation, and final listing save still run. Once your installed Directorist release includes the permanent fix, deactivate this plugin and repeat the image submission test.
+The previous [image upload release](https://github.com/the-sohan/directorist-pricing-plans-image-upload-hotfix/releases/tag/v1.0.0) and [FAQ release](https://github.com/the-sohan/directorist-pricing-plans-image-upload-hotfix/releases/tag/faq-v1.0.0) are available separately.
 
 License: GPL-3.0-or-later.
